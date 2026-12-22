@@ -3,15 +3,9 @@
 function selectLanguage(language) {
     localStorage.setItem("furnoraLanguage", language);
     applyLanguage(language);
-
-    let popup = document.getElementById("language-popup");
-    if (popup) {
-        popup.style.display = "none";
-    }
 }
 
 function applyLanguage(language) {
-
     document.querySelectorAll("[data-en]").forEach(function(element) {
         let translation = element.getAttribute("data-" + language);
 
@@ -28,48 +22,25 @@ function applyLanguage(language) {
         }
     });
 
-    document.querySelectorAll(".language-switcher select").forEach(function(select) {
-        select.value = language;
-    });
+    document.querySelectorAll(".language-switcher select, #languageBtn")
+        .forEach(function(select) {
+            select.value = language;
+        });
 
     document.documentElement.lang = language;
     document.documentElement.dir =
         (language === "ur" || language === "ar") ? "rtl" : "ltr";
 }
 
+// Load language without showing a popup
 document.addEventListener("DOMContentLoaded", function() {
-
     let savedLanguage = localStorage.getItem("furnoraLanguage") || "en";
 
     applyLanguage(savedLanguage);
-
-    let popup = document.getElementById("language-popup");
-
-    if (popup) {
-        popup.style.display =
-            localStorage.getItem("furnoraLanguage") ? "none" : "flex";
-    }
-});
-
-
-document.addEventListener("DOMContentLoaded", function() {
-
-    let savedLanguage = localStorage.getItem("furnoraLanguage");
-    let popup = document.getElementById("language-popup");
-
-    if (savedLanguage) {
-        applyLanguage(savedLanguage);
-
-        if (popup) {
-            popup.style.display = "none";
-        }
-    } else if (popup) {
-        popup.style.display = "flex";
-    }
-
     getWeather();
 });
 
+// Weather
 async function getWeather() {
     try {
         const response = await fetch(
@@ -81,26 +52,19 @@ async function getWeather() {
         let temp = data.current.temperature_2m;
         let code = data.current.weather_code;
 
-        let condition = "Clear Sky";
         let icon = "☀️";
 
         if (code === 0) {
-            condition = "Clear Sky";
             icon = "☀️";
         } else if (code <= 3) {
-            condition = "Cloudy Weather";
             icon = "☁️";
         } else if (code <= 48) {
-            condition = "Foggy Weather";
             icon = "🌫️";
         } else if (code <= 67) {
-            condition = "Rainy Weather";
             icon = "🌧️";
         } else if (code <= 77) {
-            condition = "Snowy Weather";
             icon = "❄️";
         } else {
-            condition = "Rain Showers";
             icon = "🌦️";
         }
 
@@ -141,14 +105,21 @@ async function getWeather() {
         else if (code >= 71 && code <= 77) key = "snow";
         else if (code > 77) key = "showers";
 
-        document.getElementById("weather-city").innerText = "Pasrur, Pakistan";
-        document.getElementById("temperature").innerText = temp + "°C";
-        document.getElementById("weather-condition").innerText =
-            weatherTranslations[language][key];
-        document.getElementById("weather-icon").innerText = icon;
+        const city = document.getElementById("weather-city");
+        const temperature = document.getElementById("temperature");
+        const condition = document.getElementById("weather-condition");
+        const weatherIcon = document.getElementById("weather-icon");
+
+        if (city) city.innerText = "Pasrur, Pakistan";
+        if (temperature) temperature.innerText = temp + "°C";
+        if (condition) condition.innerText = weatherTranslations[language][key];
+        if (weatherIcon) weatherIcon.innerText = icon;
 
     } catch (error) {
-        document.getElementById("weather-condition").innerText =
-            "Weather currently unavailable";
+        const condition = document.getElementById("weather-condition");
+
+        if (condition) {
+            condition.innerText = "Weather currently unavailable";
+        }
     }
 }
