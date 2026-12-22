@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Furnora</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+<header>
+    <div class="language-switcher">
+    <span>🌐</span>
+
+    <select onchange="selectLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+    </select>
+</div>
+    <nav>
+        <h2>Furnora</h2>
+        <div class="nav-links">
+
+            <a href="index.html" data-en="Home" data-ur="ہوم" data-ar="الرئيسية">Home</a>
+
+            <a href="products.html" data-en="Shop" data-ur="خریداری" data-ar="المتجر">Shop</a>
+
+            <a href="about.html" data-en="About" data-ur="ہمارے بارے میں" data-ar="من نحن">About</a>
+
+            <a href="contact.html" data-en="Contact" data-ur="رابطہ" data-ar="اتصل بنا">Contact</a>
+
+            <a href="cart.html" data-en="Cart" data-ur="کارٹ" data-ar="السلة">Cart</a>
+
+        </div>
+    </nav>
+</header>
+
+<section class="checkout">
+
+    <h1 data-en="Checkout" data-ur="چیک آؤٹ" data-ar="إتمام الشراء">Checkout</h1>
+
+    <div class="checkout-container">
+
+        <div class="customer-details">
+
+            <h2 data-en="Delivery Information" data-ur="ڈیلیوری کی معلومات" data-ar="معلومات التوصيل">
+                Delivery Information
+            </h2>
+
+            <form id="checkoutForm" onsubmit="placeOrder(event)">
+
+                <input type="text" id="fullname" placeholder="Full Name" required>
+
+                <input type="email" id="email" placeholder="Email Address" required>
+
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+
+                <input type="text" id="address" placeholder="Complete Delivery Address" required>
+
+                <input type="text" id="city" placeholder="City" required>
+
+                <textarea id="instructions" placeholder="Additional Instructions (Optional)"></textarea>
+
+                <h3 data-en="Payment Method" data-ur="ادائیگی کا طریقہ" data-ar="طريقة الدفع">
+                    Payment Method
+                </h3>
+
+                <label>
+                    <input type="radio" name="payment" value="Cash on Delivery" checked>
+                    <span data-en="Cash on Delivery" data-ur="سامان ملنے پر ادائیگی" data-ar="الدفع عند الاستلام">Cash on Delivery</span>
+                </label>
+
+                <label>
+                    <input type="radio" name="payment" value="Bank Transfer">
+                    <span data-en="Bank Transfer" data-ur="بینک ٹرانسفر" data-ar="التحويل البنكي">Bank Transfer</span>
+                </label>
+
+                <button type="submit" data-en="Place Order" data-ur="آرڈر مکمل کریں" data-ar="تأكيد الطلب">
+                    Place Order
+                </button>
+
+            </form>
+        </div>
+
+        <div class="order-summary">
+
+            <h2 data-en="Your Order" data-ur="آپ کا آرڈر" data-ar="طلبك">
+                Your Order
+            </h2>
+
+            <div id="order-items"></div>
+
+            <hr>
+
+            <h3>
+                <span data-en="Total:" data-ur="کل رقم:" data-ar="الإجمالي:">Total:</span>
+                Rs. <span id="order-total">0</span>
+            </h3>
+
+        </div>
+
+    </div>
+</section>
+
+<script>
+
+function translateCheckoutFields() {
+
+    let lang = localStorage.getItem("furnoraLanguage") || "en";
+
+    let fields = {
+        fullname: {
+            en: "Full Name",
+            ur: "پورا نام",
+            ar: "الاسم الكامل"
+        },
+        email: {
+            en: "Email Address",
+            ur: "ای میل ایڈریس",
+            ar: "البريد الإلكتروني"
+        },
+        phone: {
+            en: "Phone Number",
+            ur: "فون نمبر",
+            ar: "رقم الهاتف"
+        },
+        address: {
+            en: "Complete Delivery Address",
+            ur: "مکمل ڈیلیوری کا پتہ",
+            ar: "عنوان التوصيل الكامل"
+        },
+        city: {
+            en: "City",
+            ur: "شہر",
+            ar: "المدينة"
+        },
+        instructions: {
+            en: "Additional Instructions (Optional)",
+            ur: "اضافی ہدایات (اختیاری)",
+            ar: "تعليمات إضافية (اختياري)"
+        }
+    };
+
+    for (let id in fields) {
+        document.getElementById(id).placeholder = fields[id][lang] || fields[id].en;
+    }
+}
+
+function loadOrder() {
+
+    let cart = JSON.parse(localStorage.getItem("furnoraCart")) || [];
+    let itemsBox = document.getElementById("order-items");
+    let total = 0;
+    let lang = localStorage.getItem("furnoraLanguage") || "en";
+
+    itemsBox.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        let emptyMessages = {
+            en: "Your cart is empty.",
+            ur: "آپ کا کارٹ خالی ہے۔",
+            ar: "سلة التسوق فارغة."
+        };
+
+        itemsBox.textContent = emptyMessages[lang] || emptyMessages.en;
+    }
+
+    cart.forEach(function(item) {
+
+        total += Number(item.price);
+
+        let product = document.createElement("p");
+        product.textContent = item.name + " - Rs. " + item.price;
+
+        itemsBox.appendChild(product);
+    });
+
+    document.getElementById("order-total").textContent = total;
+}
+
+function placeOrder(event) {
+
+    event.preventDefault();
+
+    let cart = JSON.parse(localStorage.getItem("furnoraCart")) || [];
+    let lang = localStorage.getItem("furnoraLanguage") || "en";
+
+    if (cart.length === 0) {
+
+        let messages = {
+            en: "Your cart is empty. Please add products first.",
+            ur: "آپ کا کارٹ خالی ہے۔ پہلے مصنوعات شامل کریں۔",
+            ar: "سلة التسوق فارغة. يرجى إضافة المنتجات أولاً."
+        };
+
+        alert(messages[lang] || messages.en);
+        return;
+    }
+
+    let customer = document.getElementById("fullname").value;
+
+    let payment = document.querySelector('input[name="payment"]:checked').value;
+
+    let paymentNames = {
+        en: {
+            "Cash on Delivery": "Cash on Delivery",
+            "Bank Transfer": "Bank Transfer"
+        },
+        ur: {
+            "Cash on Delivery": "سامان ملنے پر ادائیگی",
+            "Bank Transfer": "بینک ٹرانسفر"
+        },
+        ar: {
+            "Cash on Delivery": "الدفع عند الاستلام",
+            "Bank Transfer": "التحويل البنكي"
+        }
+    };
+
+    let thankYou = {
+        en: "Thank you ",
+        ur: "شکریہ ",
+        ar: "شكراً لك "
+    };
+
+    let orderMessage = {
+        en: "! Your demo order has been placed. Payment: ",
+        ur: "! آپ کا ڈیمو آرڈر مکمل ہو گیا ہے۔ ادائیگی: ",
+        ar: "! تم تسجيل طلبك التجريبي. طريقة الدفع: "
+    };
+
+    alert(
+        (thankYou[lang] || thankYou.en) +
+        customer +
+        (orderMessage[lang] || orderMessage.en) +
+        paymentNames[lang][payment]
+    );
+
+    localStorage.removeItem("furnoraCart");
+
+    document.getElementById("checkoutForm").reset();
+
+    window.location.href = "index.html";
+}
+
+translateCheckoutFields();
+loadOrder();
+
+</script>
+
+<a href="https://wa.me/923001234567"
+   class="whatsapp-float"
+   target="_blank"
+   aria-label="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+
+</a>
+
+<script src="script.js"></script>
+
+</body>
+</html>

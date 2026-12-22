@@ -1,0 +1,658 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #292929;
+    background: #fff;
+}
+
+/* Navbar */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    background: white;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #b58b61;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 15px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #b58b61;
+}
+
+.nav-icons a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* Hero */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+
+    background-color: #333;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    transition: background-image 0.5s ease-in-out;
+}
+/* Home Page Background Slider */
+
+#home.hero {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.5s ease-in-out;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content p {
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 28px;
+    background: #b58b61;
+    color: white;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #8f6945;
+}
+
+/* Categories */
+
+.categories,
+.products {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+.categories h2,
+.products h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.categories > p,
+.products > p {
+    color: #777;
+    margin-bottom: 40px;
+}
+
+.category-container {
+    display: flex;
+    gap: 25px;
+}
+
+.category {
+    flex: 1;
+    overflow: hidden;
+}
+
+.category img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.category:hover img {
+    transform: scale(1.05);
+}
+
+.category h3 {
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+/* Products */
+
+.product-container {
+    display: flex;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.product {
+    flex: 1;
+    text-align: left;
+}
+
+.product img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 15px 0;
+}
+
+.product p {
+    color: #a57b50;
+    margin-bottom: 15px;
+}
+
+.product a {
+    color: #333;
+}
+
+/* Banner */
+
+.banner {
+    text-align: center;
+    padding: 90px 20px;
+    background: #f3eee8;
+}
+
+.banner h2 {
+    font-size: 36px;
+}
+
+.banner p {
+    margin: 20px 0;
+}
+
+/* Footer */
+
+footer {
+    background: #242424;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+footer p {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+/* Responsive */
+
+@media(max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .category-container,
+    .product-container {
+        flex-direction: column;
+    }
+}
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25D366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.whatsapp-float img {
+    width: 38px;
+    height: 38px;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-float {
+    animation: whatsapp-glow 1.5s infinite;
+}
+
+@keyframes whatsapp-glow {
+    0% {
+        box-shadow: 0 0 5px #25D366;
+    }
+
+    50% {
+        box-shadow: 0 0 25px 10px #25D366;
+    }
+
+    100% {
+        box-shadow: 0 0 5px #25D366;
+    }
+}
+
+.weather-section {
+    padding: 35px 8%;
+    background: #f8f5f0;
+}
+
+.weather-box {
+    background: linear-gradient(120deg, #b8d5e8, #e5edf2);
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #263746;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.weather-info h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.weather-info h1 {
+    font-size: 45px;
+    margin: 12px 0;
+}
+
+.weather-info h3 {
+    margin-bottom: 10px;
+}
+
+.weather-icon {
+    font-size: 75px;
+}
+
+@media(max-width: 600px) {
+    .weather-box {
+        padding: 20px;
+    }
+
+    .weather-icon {
+        font-size: 50px;
+    }
+}
+
+.language-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.language-box {
+    background: white;
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.language-box h2 {
+    color: #4e3425;
+    margin-bottom: 12px;
+}
+
+.language-box p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.language-box button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    background: #76513c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.language-box button:hover {
+    background: #4e3425;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: white;
+    color: #333;
+    font-size: 23px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.social-icons .whatsapp:hover {
+    background: #25D366;
+    color: white;
+    transform: scale(1.15);
+}
+
+.social-icons .instagram:hover {
+    background: #E1306C;
+    color: white;
+    transform: scale(1.15);
+}
+
+.social-icons .tiktok:hover {
+    background: #000;
+    color: white;
+    transform: scale(1.15);
+}
+/* Language Selector Icon */
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: white;
+    padding: 7px 10px;
+    border-radius: 25px;
+    border: 1px solid #ddd;
+}
+
+.language-switcher span {
+    font-size: 20px;
+}
+
+.language-switcher select {
+    border: none;
+    outline: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+}
+/* Theme Button */
+.theme-btn {
+    background: transparent;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.theme-btn:hover {
+    transform: rotate(20deg);
+}
+
+/* Light Mode */
+body {
+    background-color: white;
+    color: #222;
+    transition: 0.4s;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+body.dark-mode header,
+body.dark-mode nav {
+    background-color: #1e1e1e;
+}
+
+body.dark-mode section,
+body.dark-mode footer {
+    background-color: #1e1e1e;
+    color: white;
+}
+
+body.dark-mode a {
+    color: white;
+}
+
+body.dark-mode .product-card {
+    background-color: #252525;
+    color: white;
+}
+/* Weather Icon */
+
+.weather-container {
+    position: relative;
+    display: inline-block;
+}
+
+.weather-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.weather-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Weather Popup */
+
+.weather-info {
+    display: none;
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 190px;
+    background: white;
+    color: #222;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+}
+
+.weather-info.show {
+    display: block;
+}
+
+.weather-info h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.weather-info h2 {
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.weather-info p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+.furnora-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 4%;
+    flex-wrap: wrap;
+}
+
+.furnora-nav .menu-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.furnora-nav a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.furnora-nav .nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.furnora-nav .cart-link {
+    white-space: nowrap;
+}
+
+.furnora-nav .tool-icon {
+    position: static;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#languageBtn {
+    position: static;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .furnora-nav .menu-links {
+        order: 3;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .furnora-nav .nav-tools {
+        flex-wrap: wrap;
+    }
+}
+body.dark-mode {
+    background-color: #181818;
+    color: white;
+}
+
+body.dark-mode nav {
+    background-color: #222;
+    color: white;
+}
+
+body.dark-mode nav a {
+    color: white;
+}
+
+body.dark-mode .tool-icon,
+body.dark-mode #languageBtn {
+    background-color: #333;
+    color: white;
+}
+#weatherBtn {
+    width: auto;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 16px;
+}
+.footer-email {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.footer-email a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-email a:hover {
+    color: #c5a46d;
+}

@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Furnora</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header>
+    <div class="language-switcher">
+    <span>🌐</span>
+
+    <select onchange="selectLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+    </select>
+</div>
+    <nav>
+        <h2>Furnora</h2>
+
+        <div class="nav-links">
+
+            <a href="index.html"
+               data-en="Home"
+               data-ur="ہوم"
+               data-ar="الرئيسية">Home</a>
+
+            <a href="products.html"
+               data-en="Shop"
+               data-ur="خریداری"
+               data-ar="المتجر">Shop</a>
+
+            <a href="about.html"
+               data-en="About"
+               data-ur="ہمارے بارے میں"
+               data-ar="من نحن">About</a>
+
+            <a href="contact.html"
+               data-en="Contact"
+               data-ur="رابطہ"
+               data-ar="اتصل بنا">Contact</a>
+
+            <a href="cart.html"
+               data-en="Cart"
+               data-ur="کارٹ"
+               data-ar="السلة">Cart</a>
+
+        </div>
+    </nav>
+</header>
+
+<!-- Shopping Cart -->
+<section class="cart-section">
+
+    <h1 data-en="My Shopping Cart"
+        data-ur="میری شاپنگ کارٹ"
+        data-ar="سلة التسوق الخاصة بي">
+        My Shopping Cart
+    </h1>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+
+        <h2>
+            <span data-en="Total:"
+                  data-ur="کل رقم:"
+                  data-ar="الإجمالي:">Total:</span>
+
+            Rs. <span id="total">0</span>
+        </h2>
+
+        <button onclick="window.location.href='checkout.html'"
+                data-en="Proceed to Checkout"
+                data-ur="چیک آؤٹ پر جائیں"
+                data-ar="متابعة إلى الدفع">
+            Proceed to Checkout
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Cart JavaScript -->
+<script>
+
+function displayCart() {
+
+    let cart = JSON.parse(localStorage.getItem("furnoraCart")) || [];
+
+    let container = document.getElementById("cart-items");
+
+    let total = 0;
+
+    let language = localStorage.getItem("furnoraLanguage") || "en";
+
+    let translations = {
+        en: {
+            empty: "Your cart is empty!",
+            price: "Price:",
+            remove: "Remove"
+        },
+
+        ur: {
+            empty: "آپ کی کارٹ خالی ہے!",
+            price: "قیمت:",
+            remove: "ہٹائیں"
+        },
+
+        ar: {
+            empty: "سلة التسوق فارغة!",
+            price: "السعر:",
+            remove: "إزالة"
+        }
+    };
+
+    container.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        container.innerHTML =
+            "<p>" + translations[language].empty + "</p>";
+
+        document.getElementById("total").innerText = "0";
+
+        return;
+    }
+
+    cart.forEach(function(item, index) {
+
+        total += Number(item.price);
+
+        container.innerHTML += `
+            <div class="cart-item">
+
+                <h3>${item.name}</h3>
+
+                <p>${translations[language].price} Rs. ${item.price}</p>
+
+                <button onclick="removeItem(${index})">
+                    ${translations[language].remove}
+                </button>
+
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+
+    let cart = JSON.parse(localStorage.getItem("furnoraCart")) || [];
+
+    cart.splice(index, 1);
+
+    localStorage.setItem("furnoraCart", JSON.stringify(cart));
+
+    displayCart();
+}
+
+displayCart();
+
+</script>
+
+<!-- WhatsApp Floating Icon -->
+<a href="https://wa.me/923001234567"
+   class="whatsapp-float"
+   target="_blank"
+   aria-label="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+
+</a>
+
+<script src="script.js"></script>
+
+</body>
+</html>

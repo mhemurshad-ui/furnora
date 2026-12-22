@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Furnora</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<header>
+    <div class="language-switcher">
+    <span>🌐</span>
+
+    <select onchange="selectLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+    </select>
+</div>
+    <nav>
+        <h2>Furnora</h2>
+
+        <div class="nav-links">
+
+            <a href="index.html" data-en="Home" data-ur="ہوم" data-ar="الرئيسية">Home</a>
+
+            <a href="products.html" data-en="Shop" data-ur="خریداری" data-ar="المتجر">Shop</a>
+
+            <a href="about.html" data-en="About" data-ur="ہمارے بارے میں" data-ar="من نحن">About</a>
+
+            <a href="contact.html" data-en="Contact" data-ur="رابطہ" data-ar="اتصل بنا">Contact</a>
+
+            <a href="cart.html" data-en="Cart" data-ur="کارٹ" data-ar="السلة">Cart</a>
+
+        </div>
+    </nav>
+</header>
+
+<section class="contact-banner">
+
+    <h1 data-en="Contact Us" data-ur="ہم سے رابطہ کریں" data-ar="اتصل بنا">
+        Contact Us
+    </h1>
+
+    <p data-en="We would love to hear from you"
+       data-ur="ہم آپ کی بات سننا پسند کریں گے"
+       data-ar="يسعدنا أن نسمع منك">
+        We would love to hear from you
+    </p>
+
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-info">
+
+        <h2 data-en="Get In Touch"
+            data-ur="ہم سے رابطہ کریں"
+            data-ar="تواصل معنا">
+            Get In Touch
+        </h2>
+
+        <p data-en="Have a question about our furniture? Contact us."
+           data-ur="ہمارے فرنیچر کے بارے میں کوئی سوال ہے؟ ہم سے رابطہ کریں۔"
+           data-ar="هل لديك سؤال حول أثاثنا؟ تواصل معنا.">
+            Have a question about our furniture? Contact us.
+        </p>
+
+        <h3 data-en="Email" data-ur="ای میل" data-ar="البريد الإلكتروني">Email</h3>
+        <p>hello@furnora.com</p>
+
+        <h3 data-en="WhatsApp" data-ur="واٹس ایپ" data-ar="واتساب">WhatsApp</h3>
+
+        <a href="https://wa.me/923001234567" target="_blank"
+           data-en="Chat With Us"
+           data-ur="ہم سے بات کریں"
+           data-ar="تحدث معنا">
+            Chat With Us
+        </a>
+
+        <h3 data-en="Location" data-ur="مقام" data-ar="الموقع">Location</h3>
+
+        <p data-en="Pakistan" data-ur="پاکستان" data-ar="باكستان">Pakistan</p>
+
+    </div>
+
+    <div class="contact-form">
+
+        <h2 data-en="Send Us a Message"
+            data-ur="ہمیں پیغام بھیجیں"
+            data-ar="أرسل لنا رسالة">
+            Send Us a Message
+        </h2>
+
+        <form onsubmit="sendMessage(event)">
+
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <input type="text" id="subject" placeholder="Subject" required>
+
+            <textarea id="message" placeholder="Your Message" required></textarea>
+
+            <button type="submit"
+                data-en="Send Message"
+                data-ur="پیغام بھیجیں"
+                data-ar="إرسال الرسالة">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p data-en="© 2026 Furnora. All Rights Reserved."
+       data-ur="© 2026 فرنیورا۔ جملہ حقوق محفوظ ہیں۔"
+       data-ar="© 2026 فورنورا. جميع الحقوق محفوظة.">
+        © 2026 Furnora. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+
+function translateContactFields() {
+
+    let lang = localStorage.getItem("furnoraLanguage") || "en";
+
+    let fields = {
+        name: {
+            en: "Your Name",
+            ur: "آپ کا نام",
+            ar: "اسمك"
+        },
+        email: {
+            en: "Your Email",
+            ur: "آپ کا ای میل",
+            ar: "بريدك الإلكتروني"
+        },
+        subject: {
+            en: "Subject",
+            ur: "موضوع",
+            ar: "الموضوع"
+        },
+        message: {
+            en: "Your Message",
+            ur: "آپ کا پیغام",
+            ar: "رسالتك"
+        }
+    };
+
+    for (let id in fields) {
+        document.getElementById(id).placeholder =
+            fields[id][lang] || fields[id].en;
+    }
+}
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    let lang = localStorage.getItem("furnoraLanguage") || "en";
+
+    let messages = {
+        en: "Thank you for contacting Furnora!",
+        ur: "فرنیورا سے رابطہ کرنے کا شکریہ!",
+        ar: "شكراً لتواصلك مع فورنورا!"
+    };
+
+    alert(messages[lang] || messages.en);
+
+    document.querySelector(".contact-form form").reset();
+
+    translateContactFields();
+}
+
+translateContactFields();
+
+</script>
+
+<a href="https://wa.me/923001234567"
+   class="whatsapp-float"
+   target="_blank"
+   aria-label="Chat with us on WhatsApp">
+
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+         alt="WhatsApp">
+
+</a>
+
+<script src="script.js"></script>
+
+</body>
+</html>
